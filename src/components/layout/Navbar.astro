@@ -1,0 +1,95 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { siteConfig } from '../../data/siteConfig';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-cream-200/80 bg-cream-50/90 backdrop-blur-md">
+  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="#inicio" class="group flex flex-col">
+      <span class="font-display text-lg font-semibold tracking-tight text-ink-900 transition-colors group-hover:text-sage-700 sm:text-xl">
+        {siteConfig.professional.name}
+      </span>
+      <span class="text-xs font-medium tracking-wide text-ink-500">
+        {siteConfig.professional.role} • {siteConfig.professional.crp}
+      </span>
+    </a>
+
+    <nav aria-label="Navegação principal" class="hidden items-center gap-8 md:flex">
+      {siteConfig.navigation.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-medium text-ink-700 transition-colors hover:text-sage-700"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden md:block">
+      <WhatsAppButton label="Agendar Sessão" variant="compact" location="navbar" />
+    </div>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menu de navegação"
+      class="inline-flex items-center justify-center rounded-lg p-2 text-ink-700 transition-colors hover:bg-cream-100 hover:text-ink-900 md:hidden"
+    >
+      <Menu id="menu-icon-open" class="h-6 w-6" aria-hidden="true" />
+      <X id="menu-icon-close" class="hidden h-6 w-6" aria-hidden="true" />
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-cream-200 bg-cream-50 px-4 pt-3 pb-6 md:hidden"
+  >
+    <nav aria-label="Navegação móvel" class="flex flex-col space-y-3">
+      {siteConfig.navigation.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-link
+          class="rounded-lg px-3 py-2 text-base font-medium text-ink-700 transition-colors hover:bg-cream-100 hover:text-sage-700"
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="pt-2">
+        <WhatsAppButton
+          label="Agendar pelo WhatsApp"
+          variant="primary"
+          location="navbar-mobile"
+          class="w-full"
+        />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleButton = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+  const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+
+  function setMenuState(isOpen: boolean) {
+    if (!toggleButton || !mobileMenu || !iconOpen || !iconClose) return;
+    toggleButton.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  }
+
+  toggleButton?.addEventListener('click', () => {
+    const currentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
+    setMenuState(!currentlyOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+</script>

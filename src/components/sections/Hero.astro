@@ -1,0 +1,80 @@
+---
+import { CheckCircle2, ShieldCheck } from '@lucide/astro';
+import { siteConfig } from '../../data/siteConfig';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+---
+
+<section id="inicio" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="flex flex-col items-start lg:col-span-7">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-sage-600/20 bg-sage-100/70 px-4 py-1.5 text-xs font-medium tracking-wide text-sage-700 sm:text-sm">
+          <ShieldCheck class="h-4 w-4 shrink-0 text-sage-600" aria-hidden="true" />
+          <span>{siteConfig.hero.badge}</span>
+        </div>
+
+        <h1 class="font-display text-3xl leading-[1.15] font-semibold tracking-tight text-ink-900 sm:text-5xl lg:text-[3.25rem]">
+          {siteConfig.hero.headline}
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-700 sm:text-lg">
+          {siteConfig.hero.subheadline}
+        </p>
+
+        <div class="mt-8 flex w-full flex-col items-start gap-3 sm:w-auto">
+          <WhatsAppButton
+            label={siteConfig.hero.ctaText}
+            variant="primary"
+            location="hero"
+            class="w-full sm:w-auto"
+          />
+          <span class="pl-2 text-xs font-medium text-ink-500">
+            {siteConfig.hero.helperText}
+          </span>
+        </div>
+
+        <ul class="mt-10 grid w-full grid-cols-1 gap-3 border-t border-cream-200 pt-8 sm:grid-cols-2">
+          {siteConfig.hero.highlights.map((highlight) => (
+            <li class="flex items-center gap-2.5 text-sm font-medium text-ink-700">
+              <CheckCircle2 class="h-4 w-4 shrink-0 text-sage-600" aria-hidden="true" />
+              <span>{highlight}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <div
+          aria-hidden="true"
+          class="absolute -inset-3 -z-10 rounded-[2rem] bg-cream-200/70 rotate-2"
+        ></div>
+
+        <div class="overflow-hidden rounded-[1.75rem] border border-cream-200 bg-cream-100 shadow-lg">
+          <img
+            src={siteConfig.professional.heroImage}
+            alt={`${siteConfig.professional.name} — ${siteConfig.professional.role}`}
+            width="800"
+            height="1000"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/5] w-full object-cover object-center"
+          />
+        </div>
+
+        <div class="mt-4 flex items-center justify-between rounded-2xl border border-cream-200 bg-white/95 px-5 py-3.5 shadow-sm backdrop-blur-xs sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:max-w-xs">
+          <div>
+            <p class="font-display text-sm font-semibold text-ink-900">
+              {siteConfig.professional.name}
+            </p>
+            <p class="text-xs text-ink-500">
+              {siteConfig.professional.approach}
+            </p>
+          </div>
+          <span class="ml-3 shrink-0 rounded-full bg-sage-100 px-2.5 py-1 text-[11px] font-semibold text-sage-700">
+            {siteConfig.professional.crp}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
