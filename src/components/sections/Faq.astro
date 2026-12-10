@@ -1,0 +1,59 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import { siteConfig } from '../../data/siteConfig';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+---
+
+<section id="duvidas" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold tracking-widest text-sage-700 uppercase sm:text-sm">
+        {siteConfig.faq.eyebrow}
+      </p>
+      <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+        {siteConfig.faq.title}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">
+        {siteConfig.faq.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-14 space-y-4">
+      {siteConfig.faq.items.map((item, index) => (
+        <details
+          open={index === 0}
+          class="group rounded-2xl border border-cream-200 bg-white/85 transition-colors duration-200 open:border-sage-600/30 open:bg-white"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-medium text-ink-900 select-none sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-base font-semibold sm:text-lg">
+              {item.question}
+            </span>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-100 text-sage-700 transition-transform duration-200 group-open:rotate-180 group-open:bg-sage-100">
+              <ChevronDown class="h-4 w-4" aria-hidden="true" />
+            </span>
+          </summary>
+
+          <div class="border-t border-cream-200/70 px-6 pt-4 pb-6 text-sm leading-relaxed text-ink-700 sm:px-7 sm:text-base">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-cream-200 bg-cream-100/80 p-6 text-center sm:p-8">
+      <p class="font-display text-lg font-semibold text-ink-900">
+        Ainda tem alguma dúvida sobre como funciona?
+      </p>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-ink-700 sm:text-base">
+        Fique à vontade para enviar uma mensagem sem compromisso. Será um prazer esclarecer antes do primeiro agendamento.
+      </p>
+      <div class="mt-6 flex justify-center">
+        <WhatsAppButton
+          label="Tirar dúvidas pelo WhatsApp"
+          variant="primary"
+          location="faq"
+        />
+      </div>
+    </div>
+  </div>
+</section>
