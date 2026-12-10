@@ -59,10 +59,20 @@ Diferente de templates genéricos ou landing pages comerciais agressivas, este p
 
 ## 📐 Visão Geral da Interface
 
+### Dobra Principal (Hero & Credenciais Clínicas)
 <div align="center">
-  <img src="./docs/page-full-preview.png" alt="Visão Completa da Interface - Landing Page Psicoterapia" width="48%" style="margin-right: 2%" />
-  <img src="./docs/hero-detail.png" alt="Detalhe do Hero e Seção Superior" width="48%" />
+  <img src="docs/hero-detail.png" alt="Detalhe do Hero e Seção Superior" width="100%" />
 </div>
+
+<br />
+
+<details>
+  <summary><strong>📸 Clique aqui para ver a captura completa da página (Full Page Preview)</strong></summary>
+  <br />
+  <div align="center">
+    <img src="docs/page-full-preview.png" alt="Visão Completa da Interface - Landing Page Psicoterapia" width="75%" />
+  </div>
+</details>
 
 ---
 
