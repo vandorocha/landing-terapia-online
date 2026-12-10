@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { siteConfig } from '../data/siteConfig';
 
 interface Props {
   title: string;
@@ -7,24 +8,107 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.href;
+
+const ogImageURL = Astro.site
+  ? new URL(siteConfig.professional.heroImage, Astro.site).toString()
+  : siteConfig.professional.heroImage;
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'Psychologist',
+  name: siteConfig.professional.name,
+  jobTitle: siteConfig.professional.role,
+  description: description,
+  image: ogImageURL,
+  url: canonicalURL,
+  email: siteConfig.contact.email,
+  areaServed: {
+    '@type': 'Country',
+    name: 'Brasil'
+  },
+  availableService: {
+    '@type': 'MedicalTherapy',
+    name: 'Psicoterapia Individual Online',
+    relevantSpecialty: siteConfig.professional.approach
+  },
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'CRP',
+    value: siteConfig.professional.crp
+  }
+};
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / WhatsApp / Redes Sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Google Fonts: Lora & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>{title}</title>
+
+    <!-- Dados Estruturados (Schema.org) -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
   </head>
-  <body class="antialiased selection:bg-sage-100 selection:text-sage-700">
+  <body class="bg-cream-50 text-ink-900 font-sans antialiased selection:bg-sage-100 selection:text-sage-700">
     <slot />
+
+    <script>
+      declare global {
+        interface Window {
+          dataLayer?: Record<string, unknown>[];
+          gtag?: (...args: unknown[]) => void;
+        }
+      }
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null;
+        const ctaButton = target?.closest<HTMLAnchorElement>('[data-whatsapp-cta]');
+        if (!ctaButton) return;
+
+        const location = ctaButton.dataset.ctaLocation || 'unknown';
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'whatsapp_click',
+          cta_location: location
+        });
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            event_category: 'WhatsApp',
+            event_label: location
+          });
+        }
+      });
+    </script>
   </body>
 </html>
