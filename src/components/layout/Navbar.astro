@@ -1,95 +1,129 @@
 ---
-import { Menu, X } from '@lucide/astro';
-import { siteConfig } from '../../data/siteConfig';
-import WhatsAppButton from '../ui/WhatsAppButton.astro';
+import { Menu, X, CalendarCheck, Sparkles } from '@lucide/astro';
+import { siteConfig, getWhatsAppUrl } from '../../data/siteConfig';
+
+const whatsappHref = getWhatsAppUrl();
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-cream-200/80 bg-cream-50/90 backdrop-blur-md">
-  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <a href="#inicio" class="group flex flex-col">
-      <span class="font-display text-lg font-semibold tracking-tight text-ink-900 transition-colors group-hover:text-sage-700 sm:text-xl">
-        {siteConfig.professional.name}
+<header class="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8">
+  <nav
+    aria-label="Navegação principal"
+    class="glass-card mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6"
+  >
+    <!-- Identidade da Profissional -->
+    <a href="#inicio" class="group flex items-center gap-3">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-sage-700 text-cream-50 transition-transform duration-300 group-hover:scale-105"
+      >
+        <Sparkles class="h-4 w-4" aria-hidden="true" />
       </span>
-      <span class="text-xs font-medium tracking-wide text-ink-500">
-        {siteConfig.professional.role} • {siteConfig.professional.crp}
-      </span>
+      <div class="flex flex-col">
+        <span class="font-display text-sm font-semibold tracking-tight text-ink-900 sm:text-base">
+          {siteConfig.professional.name}
+        </span>
+        <span class="text-[11px] font-medium text-ink-500">
+          {siteConfig.professional.role} • {siteConfig.professional.crp}
+        </span>
+      </div>
     </a>
 
-    <nav aria-label="Navegação principal" class="hidden items-center gap-8 md:flex">
+    <!-- Links Desktop -->
+    <ul class="hidden items-center gap-7 md:flex">
       {siteConfig.navigation.map((item) => (
-        <a
-          href={item.href}
-          class="text-sm font-medium text-ink-700 transition-colors hover:text-sage-700"
-        >
-          {item.label}
-        </a>
+        <li>
+          <a
+            href={item.href}
+            class="text-sm font-medium text-ink-700 transition-colors hover:text-sage-700"
+          >
+            {item.label}
+          </a>
+        </li>
       ))}
-    </nav>
+    </ul>
 
+    <!-- CTA Desktop -->
     <div class="hidden md:block">
-      <WhatsAppButton label="Agendar Sessão" variant="compact" location="navbar" />
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-whatsapp-cta
+        data-cta-location="navbar"
+        class="inline-flex items-center gap-2 rounded-full bg-sage-700 px-5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-700"
+      >
+        <CalendarCheck class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Agendar Sessão</span>
+      </a>
     </div>
 
+    <!-- Botão Menu Mobile -->
     <button
       type="button"
       id="mobile-menu-toggle"
       aria-expanded="false"
-      aria-controls="mobile-menu"
+      aria-controls="mobile-menu-panel"
       aria-label="Abrir menu de navegação"
-      class="inline-flex items-center justify-center rounded-lg p-2 text-ink-700 transition-colors hover:bg-cream-100 hover:text-ink-900 md:hidden"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-900 transition-colors hover:bg-sage-100/70 md:hidden"
     >
-      <Menu id="menu-icon-open" class="h-6 w-6" aria-hidden="true" />
-      <X id="menu-icon-close" class="hidden h-6 w-6" aria-hidden="true" />
+      <Menu id="menu-icon-open" class="h-5 w-5" aria-hidden="true" />
+      <X id="menu-icon-close" class="hidden h-5 w-5" aria-hidden="true" />
     </button>
-  </div>
+  </nav>
 
+  <!-- Painel Mobile -->
   <div
-    id="mobile-menu"
-    class="hidden border-t border-cream-200 bg-cream-50 px-4 pt-3 pb-6 md:hidden"
+    id="mobile-menu-panel"
+    class="glass-card mx-auto mt-2 hidden max-w-6xl rounded-3xl p-5 md:hidden"
   >
-    <nav aria-label="Navegação móvel" class="flex flex-col space-y-3">
+    <ul class="space-y-3">
       {siteConfig.navigation.map((item) => (
-        <a
-          href={item.href}
-          data-mobile-link
-          class="rounded-lg px-3 py-2 text-base font-medium text-ink-700 transition-colors hover:bg-cream-100 hover:text-sage-700"
-        >
-          {item.label}
-        </a>
+        <li>
+          <a
+            href={item.href}
+            class="mobile-nav-link block rounded-xl px-3 py-2 text-base font-medium text-ink-900 transition-colors hover:bg-sage-50 hover:text-sage-700"
+          >
+            {item.label}
+          </a>
+        </li>
       ))}
-      <div class="pt-2">
-        <WhatsAppButton
-          label="Agendar pelo WhatsApp"
-          variant="primary"
-          location="navbar-mobile"
-          class="w-full"
-        />
-      </div>
-    </nav>
+    </ul>
+    <div class="mt-4 border-t border-cream-200 pt-4">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-whatsapp-cta
+        data-cta-location="navbar-mobile"
+        class="flex w-full items-center justify-center gap-2 rounded-full bg-sage-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sage-900"
+      >
+        <CalendarCheck class="h-4 w-4" aria-hidden="true" />
+        <span>Agendar Sessão pelo WhatsApp</span>
+      </a>
+    </div>
   </div>
 </header>
 
 <script>
-  const toggleButton = document.getElementById('mobile-menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const panel = document.getElementById('mobile-menu-panel');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
-  const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+  const navLinks = document.querySelectorAll('.mobile-nav-link');
 
-  function setMenuState(isOpen: boolean) {
-    if (!toggleButton || !mobileMenu || !iconOpen || !iconClose) return;
-    toggleButton.setAttribute('aria-expanded', String(isOpen));
-    mobileMenu.classList.toggle('hidden', !isOpen);
-    iconOpen.classList.toggle('hidden', isOpen);
-    iconClose.classList.toggle('hidden', !isOpen);
+  function setMenuState(open: boolean) {
+    if (!toggleBtn || !panel || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
   }
 
-  toggleButton?.addEventListener('click', () => {
-    const currentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
-    setMenuState(!currentlyOpen);
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isOpen);
   });
 
-  mobileLinks.forEach((link) => {
+  navLinks.forEach((link) => {
     link.addEventListener('click', () => setMenuState(false));
   });
 </script>

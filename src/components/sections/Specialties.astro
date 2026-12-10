@@ -1,69 +1,395 @@
 ---
 import {
   Brain,
+  Flame,
+  Heart,
   Sparkles,
   Compass,
-  HeartHandshake,
-  Users,
-  ShieldCheck
+  MessageCircle,
+  Calendar,
+  Video,
+  ShieldCheck,
+  CheckCircle2,
 } from '@lucide/astro';
-import { siteConfig } from '../../data/siteConfig';
-import WhatsAppButton from '../ui/WhatsAppButton.astro';
+import { siteConfig, getWhatsAppUrl } from '../../data/siteConfig';
+
+const { specialtiesSection, scheduleWidget, contact, professional } = siteConfig;
+const firstItem = specialtiesSection.items[0];
+const initialTopicUrl = getWhatsAppUrl(
+  `Olá, ${professional.name}! Gostaria de saber mais sobre atendimento psicológico para ${firstItem.whatsappTopic}.`
+);
+const initialScheduleUrl = getWhatsAppUrl(
+  `Olá, ${professional.name}! Gostaria de consultar disponibilidade de horário para ${scheduleWidget.days[0]} no turno da ${scheduleWidget.shifts[0].label}.`
+);
 
 const iconMap = {
   brain: Brain,
+  flame: Flame,
+  heart: Heart,
   sparkles: Sparkles,
   compass: Compass,
-  'heart-handshake': HeartHandshake,
-  users: Users,
-  'shield-check': ShieldCheck
 };
 ---
 
 <section id="especialidades" class="py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="text-xs font-semibold tracking-widest text-sage-700 uppercase sm:text-sm">
-        {siteConfig.specialties.eyebrow}
-      </p>
-      <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-        {siteConfig.specialties.title}
+    <!-- Cabeçalho da Seção -->
+    <div class="reveal-on-scroll max-w-2xl">
+      <span
+        class="inline-flex items-center gap-2 rounded-full bg-sage-100 px-3.5 py-1 text-xs font-semibold tracking-wide text-sage-700"
+      >
+        {specialtiesSection.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+        {specialtiesSection.title}
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">
-        {siteConfig.specialties.subtitle}
+      <p class="mt-3 text-base leading-relaxed text-ink-700">
+        {specialtiesSection.subtitle}
       </p>
     </div>
 
-    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {siteConfig.specialties.items.map((item) => {
-        const IconComponent = iconMap[item.icon];
-        return (
-          <article class="flex flex-col rounded-2xl border border-cream-200 bg-white/80 p-7 transition-colors duration-200 hover:border-sage-600/30 hover:bg-white">
-            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-cream-100 text-sage-700">
-              <IconComponent class="h-5 w-5" aria-hidden="true" />
+    <!-- BENTO GRID INTERATIVO -->
+    <div class="mt-12 grid gap-6 lg:grid-cols-12">
+      <!-- BENTO CARD 1: Seletor de Demandas (7 colunas) -->
+      <div
+        class="reveal-on-scroll flex flex-col justify-between rounded-3xl border border-cream-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7"
+      >
+        <div>
+          <p class="text-xs font-semibold tracking-wider text-ink-500 uppercase">
+            1. Selecione um tema para explorar
+          </p>
+
+          <!-- Pílulas de Seleção -->
+          <div
+            class="mt-4 flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Áreas de acompanhamento psicológico"
+          >
+            {specialtiesSection.items.map((item, idx) => {
+              const IconComponent = iconMap[item.icon];
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-specialty-tab={item.id}
+                  class:list={[
+                    'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm',
+                    idx === 0
+                      ? 'border-sage-700 bg-sage-700 text-white shadow-xs'
+                      : 'border-cream-200 bg-cream-50 text-ink-700 hover:border-sage-500 hover:bg-white',
+                  ]}
+                >
+                  <IconComponent class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{item.shortTag}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <!-- Painéis de Detalhe Dinâmico -->
+          <div class="mt-7">
+            {specialtiesSection.items.map((item, idx) => {
+              const topicMessage = `Olá, ${professional.name}! Gostaria de saber mais sobre atendimento psicológico para ${item.whatsappTopic}.`;
+              const topicHref = getWhatsAppUrl(topicMessage);
+
+              return (
+                <div
+                  data-specialty-panel={item.id}
+                  data-whatsapp-href={topicHref}
+                  data-whatsapp-topic={item.whatsappTopic}
+                  class:list={[idx === 0 ? 'block' : 'hidden', 'space-y-4']}
+                >
+                  <h3 class="font-display text-2xl font-semibold text-ink-900">
+                    {item.title}
+                  </h3>
+                  <p class="text-sm leading-relaxed text-ink-700 sm:text-base">
+                    {item.description}
+                  </p>
+                  <div class="rounded-2xl border border-sage-100 bg-sage-50/70 p-4">
+                    <p class="text-xs font-semibold tracking-wide text-sage-700 uppercase">
+                      Como a psicoterapia ajuda
+                    </p>
+                    <p class="mt-1.5 text-sm leading-relaxed text-ink-700">
+                      {item.howTherapyHelps}
+                    </p>
+                  </div>
+                  <p class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500">
+                    <CheckCircle2 class="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
+                    <span>{item.sessionInfo}</span>
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- CTA Contextualizado -->
+        <div class="mt-7 border-t border-cream-200 pt-6">
+          <a
+            id="specialty-dynamic-cta"
+            href={initialTopicUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-cta
+            data-cta-location="bento-specialty-selector"
+            class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-sage-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-900 sm:w-auto"
+          >
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            <span id="specialty-dynamic-cta-label">
+              Conversar sobre {firstItem.whatsappTopic}
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- BENTO CARD 2: Simulador de Preferência de Horário (5 colunas) -->
+      <div
+        class="reveal-on-scroll flex flex-col justify-between rounded-3xl border border-sage-200/80 bg-gradient-to-br from-sage-50 via-white to-terracotta-light/40 p-6 shadow-xs sm:p-8 lg:col-span-5"
+      >
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage-700">
+              <Calendar class="h-4 w-4" aria-hidden="true" />
+              <span>Preferência de Agenda</span>
+            </span>
+            <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-500 shadow-2xs">
+              Online • Brasília
+            </span>
+          </div>
+
+          <h3 class="mt-4 font-display text-xl font-semibold text-ink-900">
+            {scheduleWidget.title}
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-700 sm:text-sm">
+            {scheduleWidget.subtitle}
+          </p>
+
+          <!-- Seletor de Dia da Semana -->
+          <div class="mt-5">
+            <span class="text-[11px] font-semibold tracking-wider text-ink-500 uppercase">
+              Dia da semana
+            </span>
+            <div class="mt-2 grid grid-cols-5 gap-2" role="group" aria-label="Dia preferido">
+              {scheduleWidget.days.map((day, idx) => (
+                <button
+                  type="button"
+                  data-schedule-day={day}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'rounded-xl border py-2.5 text-xs font-semibold transition-all',
+                    idx === 0
+                      ? 'border-sage-700 bg-sage-700 text-white shadow-2xs'
+                      : 'border-cream-200 bg-white text-ink-700 hover:border-sage-500',
+                  ]}
+                >
+                  {day}
+                </button>
+              ))}
             </div>
+          </div>
 
-            <h3 class="font-display text-lg font-semibold text-ink-900 sm:text-xl">
-              {item.title}
-            </h3>
+          <!-- Seletor de Turno -->
+          <div class="mt-5">
+            <span class="text-[11px] font-semibold tracking-wider text-ink-500 uppercase">
+              Turno preferido
+            </span>
+            <div class="mt-2 space-y-2" role="group" aria-label="Turno preferido">
+              {scheduleWidget.shifts.map((shift, idx) => (
+                <button
+                  type="button"
+                  data-schedule-shift={shift.label}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all',
+                    idx === 0
+                      ? 'border-sage-700 bg-sage-700 text-white shadow-2xs'
+                      : 'border-cream-200 bg-white text-ink-700 hover:border-sage-500',
+                  ]}
+                >
+                  <span>{shift.label}</span>
+                  <span
+                    class:list={[
+                      'h-2 w-2 rounded-full',
+                      idx === 0 ? 'bg-white' : 'bg-cream-200',
+                    ]}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
 
-            <p class="mt-2.5 text-sm leading-relaxed text-ink-700">
-              {item.description}
-            </p>
-          </article>
-        );
-      })}
-    </div>
+        <!-- Preview da Mensagem + Botão -->
+        <div class="mt-6 border-t border-sage-200/70 pt-5">
+          <p id="schedule-preview-text" class="text-xs font-medium text-ink-700">
+            Seleção atual: <strong class="text-ink-900">{scheduleWidget.days[0]}</strong> •{' '}
+            <strong class="text-ink-900">{scheduleWidget.shifts[0].label}</strong>
+          </p>
 
-    <div class="mt-12 flex flex-col items-center justify-center gap-3 text-center">
-      <p class="text-sm text-ink-500">
-        Não se identificou exatamente com um tópico acima? Cada processo é único.
-      </p>
-      <WhatsAppButton
-        label="Conversar sobre a sua demanda"
-        variant="outline"
-        location="specialties"
-      />
+          <a
+            id="schedule-dynamic-cta"
+            href={initialScheduleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-cta
+            data-cta-location="bento-schedule-widget"
+            data-whatsapp-number={contact.whatsappNumber}
+            data-professional-name={professional.name}
+            class="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-700"
+          >
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            <span>{scheduleWidget.ctaLabel}</span>
+          </a>
+
+          <p class="mt-2.5 text-center text-[11px] text-ink-500">
+            {scheduleWidget.disclaimer}
+          </p>
+        </div>
+      </div>
+
+      <!-- BENTO ROW INFERIOR: 3 Pilares Clínicos (4 colunas cada) -->
+      <div
+        class="reveal-on-scroll rounded-3xl border border-cream-200 bg-white p-6 shadow-2xs transition-transform duration-200 hover:-translate-y-0.5 lg:col-span-4"
+      >
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
+          <Video class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h3 class="mt-4 font-display text-lg font-semibold text-ink-900">
+          Videochamada Privativa
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">
+          Encontros realizados via Google Meet com criptografia de ponta a ponta, sem gravação e no conforto do seu ambiente.
+        </p>
+      </div>
+
+      <div
+        class="reveal-on-scroll rounded-3xl border border-cream-200 bg-white p-6 shadow-2xs transition-transform duration-200 hover:-translate-y-0.5 lg:col-span-4"
+      >
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-terracotta-light text-terracotta">
+          <Brain class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h3 class="mt-4 font-display text-lg font-semibold text-ink-900">
+          Baseada em Evidências
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">
+          Condução clínica estruturada na Terapia Cognitivo-Comportamental (TCC), respeitando a singularidade de cada história.
+        </p>
+      </div>
+
+      <div
+        class="reveal-on-scroll rounded-3xl border border-cream-200 bg-white p-6 shadow-2xs transition-transform duration-200 hover:-translate-y-0.5 lg:col-span-4"
+      >
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
+          <ShieldCheck class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h3 class="mt-4 font-display text-lg font-semibold text-ink-900">
+          Ética & Regulamentação
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">
+          Profissional regularmente inscrita no CRP e habilitada no cadastro nacional e-Psi para atendimento online no Brasil e exterior.
+        </p>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  // 1. Lógica do Seletor de Demandas
+  const specialtyTabs = document.querySelectorAll<HTMLButtonElement>('[data-specialty-tab]');
+  const specialtyPanels = document.querySelectorAll<HTMLElement>('[data-specialty-panel]');
+  const specialtyCta = document.getElementById('specialty-dynamic-cta') as HTMLAnchorElement | null;
+  const specialtyCtaLabel = document.getElementById('specialty-dynamic-cta-label');
+
+  specialtyTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.specialtyTab;
+      if (!targetId) return;
+
+      specialtyTabs.forEach((t) => {
+        const isSelected = t.dataset.specialtyTab === targetId;
+        t.setAttribute('aria-selected', String(isSelected));
+        t.classList.toggle('border-sage-700', isSelected);
+        t.classList.toggle('bg-sage-700', isSelected);
+        t.classList.toggle('text-white', isSelected);
+        t.classList.toggle('shadow-xs', isSelected);
+
+        t.classList.toggle('border-cream-200', !isSelected);
+        t.classList.toggle('bg-cream-50', !isSelected);
+        t.classList.toggle('text-ink-700', !isSelected);
+      });
+
+      specialtyPanels.forEach((panel) => {
+        const isMatch = panel.dataset.specialtyPanel === targetId;
+        panel.classList.toggle('hidden', !isMatch);
+
+        if (isMatch && specialtyCta && specialtyCtaLabel) {
+          const newHref = panel.dataset.whatsappHref || '#';
+          const newTopic = panel.dataset.whatsappTopic || '';
+          specialtyCta.href = newHref;
+          specialtyCtaLabel.textContent = `Conversar sobre ${newTopic}`;
+        }
+      });
+    });
+  });
+
+  // 2. Lógica do Simulador de Preferência de Horário
+  const dayButtons = document.querySelectorAll<HTMLButtonElement>('[data-schedule-day]');
+  const shiftButtons = document.querySelectorAll<HTMLButtonElement>('[data-schedule-shift]');
+  const scheduleCta = document.getElementById('schedule-dynamic-cta') as HTMLAnchorElement | null;
+  const schedulePreview = document.getElementById('schedule-preview-text');
+
+  let selectedDay = dayButtons[0]?.dataset.scheduleDay || 'Seg';
+  let selectedShift = shiftButtons[0]?.dataset.scheduleShift || 'Manhã (08h–12h)';
+
+  function updateScheduleLink() {
+    if (!scheduleCta) return;
+    const phone = scheduleCta.dataset.whatsappNumber || '';
+    const profName = scheduleCta.dataset.professionalName || 'Dra. Helena';
+    const message = encodeURIComponent(
+      `Olá, ${profName}! Gostaria de consultar disponibilidade de horário para ${selectedDay} no turno da ${selectedShift}.`
+    );
+    scheduleCta.href = `https://wa.me/${phone}?text=${message}`;
+
+    if (schedulePreview) {
+      schedulePreview.innerHTML = `Seleção atual: <strong class="text-ink-900">${selectedDay}</strong> • <strong class="text-ink-900">${selectedShift}</strong>`;
+    }
+  }
+
+  dayButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedDay = btn.dataset.scheduleDay || selectedDay;
+      dayButtons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('border-sage-700', active);
+        b.classList.toggle('bg-sage-700', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-cream-200', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-ink-700', !active);
+      });
+      updateScheduleLink();
+    });
+  });
+
+  shiftButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedShift = btn.dataset.scheduleShift || selectedShift;
+      shiftButtons.forEach((b) => {
+        const active = b === btn;
+        const dot = b.querySelector('span:last-child');
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('border-sage-700', active);
+        b.classList.toggle('bg-sage-700', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-cream-200', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-ink-700', !active);
+        dot?.classList.toggle('bg-white', active);
+        dot?.classList.toggle('bg-cream-200', !active);
+      });
+      updateScheduleLink();
+    });
+  });
+</script>

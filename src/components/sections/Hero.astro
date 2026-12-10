@@ -1,80 +1,334 @@
 ---
-import { CheckCircle2, ShieldCheck } from '@lucide/astro';
-import { siteConfig } from '../../data/siteConfig';
-import WhatsAppButton from '../ui/WhatsAppButton.astro';
+import {
+  MessageCircle,
+  Play,
+  ShieldCheck,
+  Lock,
+  Clock,
+  Award,
+  X,
+  ArrowRight,
+  ArrowLeft,
+  CheckCircle2,
+} from '@lucide/astro';
+import { siteConfig, getWhatsAppUrl } from '../../data/siteConfig';
+
+const whatsappHref = getWhatsAppUrl();
+const modalData = siteConfig.howItWorksModal;
 ---
 
-<section id="inicio" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+<section id="inicio" class="hero-mesh-bg relative overflow-hidden pt-8 pb-20 sm:pt-12 sm:pb-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-      <div class="flex flex-col items-start lg:col-span-7">
-        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-sage-600/20 bg-sage-100/70 px-4 py-1.5 text-xs font-medium tracking-wide text-sage-700 sm:text-sm">
-          <ShieldCheck class="h-4 w-4 shrink-0 text-sage-600" aria-hidden="true" />
+      <!-- Coluna Esquerda: Narrativa Editorial + Ações -->
+      <div class="lg:col-span-7">
+        <!-- Selo Superior -->
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-sage-200 bg-white/85 px-4 py-1.5 text-xs font-medium text-sage-700 shadow-xs backdrop-blur-sm"
+        >
+          <span class="h-2 w-2 rounded-full bg-sage-600 animate-pulse-soft" aria-hidden="true"></span>
           <span>{siteConfig.hero.badge}</span>
         </div>
 
-        <h1 class="font-display text-3xl leading-[1.15] font-semibold tracking-tight text-ink-900 sm:text-5xl lg:text-[3.25rem]">
+        <!-- Headline -->
+        <h1
+          class="mt-6 font-display text-4xl leading-[1.12] font-semibold tracking-tight text-ink-900 sm:text-5xl lg:text-[3.4rem]"
+        >
           {siteConfig.hero.headline}
         </h1>
 
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-700 sm:text-lg">
+        <!-- Subheadline -->
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg">
           {siteConfig.hero.subheadline}
         </p>
 
-        <div class="mt-8 flex w-full flex-col items-start gap-3 sm:w-auto">
-          <WhatsAppButton
-            label={siteConfig.hero.ctaText}
-            variant="primary"
-            location="hero"
-            class="w-full sm:w-auto"
+        <!-- Botões de Ação -->
+        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-cta
+            data-cta-location="hero-primary"
+            class="inline-flex items-center justify-center gap-2.5 rounded-full bg-sage-700 px-7 py-4 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-900 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-700 sm:text-base"
+          >
+            <MessageCircle class="h-5 w-5" aria-hidden="true" />
+            <span>{siteConfig.hero.primaryCta}</span>
+          </a>
+
+          <button
+            type="button"
+            id="open-how-it-works-modal"
+            class="inline-flex items-center justify-center gap-2.5 rounded-full border border-sage-200 bg-white/85 px-6 py-4 text-sm font-semibold text-ink-900 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-500 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-700 sm:text-base"
+          >
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sage-100 text-sage-700">
+              <Play class="h-3 w-3 fill-current" aria-hidden="true" />
+            </span>
+            <span>{siteConfig.hero.secondaryCta}</span>
+          </button>
+        </div>
+
+        <!-- Cartões de Credenciais Éticas (CFP Compliant) -->
+        <div class="mt-9 grid gap-3 sm:grid-cols-2 sm:max-w-xl">
+          <div class="glass-card flex items-start gap-3 rounded-2xl p-3.5">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-100 text-sage-700">
+              <Clock class="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink-900">Horários Flexíveis</p>
+              <p class="mt-0.5 text-xs text-ink-500">{siteConfig.professional.serviceHours}</p>
+            </div>
+          </div>
+
+          <div class="glass-card flex items-start gap-3 rounded-2xl p-3.5">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-terracotta-light text-terracotta">
+              <ShieldCheck class="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink-900">{siteConfig.professional.ePsiStatus}</p>
+              <p class="mt-0.5 text-xs text-ink-500">Sigilo garantido pelo Código de Ética</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Retrato Orgânico + Floating Glass Cards -->
+      <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <!-- Halo decorativo suave atrás da moldura -->
+        <div
+          class="organic-portrait-mask absolute -inset-3 -rotate-3 bg-gradient-to-tr from-sage-200/70 via-sage-100/50 to-terracotta-light/80 blur-xs"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Fotografia Principal -->
+        <div class="organic-portrait-mask relative overflow-hidden border-4 border-white bg-cream-100 shadow-xl">
+          <img
+            src={siteConfig.professional.heroImage}
+            alt={`${siteConfig.professional.name} - ${siteConfig.professional.role}`}
+            width="640"
+            height="760"
+            fetchpriority="high"
+            class="aspect-[4/4.6] w-full object-cover object-top"
           />
-          <span class="pl-2 text-xs font-medium text-ink-500">
-            {siteConfig.hero.helperText}
+        </div>
+
+        <!-- Card Flutuante 1: Topo Direito (Identificação + Abordagem) -->
+        <div
+          class="glass-card absolute -top-3 right-0 max-w-[230px] rounded-2xl p-3.5 sm:-right-4"
+        >
+          <p class="font-display text-sm font-semibold text-ink-900">
+            {siteConfig.professional.name}
+          </p>
+          <p class="mt-0.5 text-xs font-medium text-sage-700">
+            {siteConfig.professional.approach}
+          </p>
+          <span
+            class="mt-2 inline-block rounded-full bg-sage-100 px-2.5 py-0.5 text-[11px] font-semibold text-sage-700"
+          >
+            {siteConfig.professional.crp}
           </span>
         </div>
 
-        <ul class="mt-10 grid w-full grid-cols-1 gap-3 border-t border-cream-200 pt-8 sm:grid-cols-2">
-          {siteConfig.hero.highlights.map((highlight) => (
-            <li class="flex items-center gap-2.5 text-sm font-medium text-ink-700">
-              <CheckCircle2 class="h-4 w-4 shrink-0 text-sage-600" aria-hidden="true" />
-              <span>{highlight}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <!-- Card Flutuante 2: Base Esquerda (Sigilo & Plataforma) -->
         <div
-          aria-hidden="true"
-          class="absolute -inset-3 -z-10 rounded-[2rem] bg-cream-200/70 rotate-2"
-        ></div>
-
-        <div class="overflow-hidden rounded-[1.75rem] border border-cream-200 bg-cream-100 shadow-lg">
-          <img
-            src={siteConfig.professional.heroImage}
-            alt={`${siteConfig.professional.name} — ${siteConfig.professional.role}`}
-            width="800"
-            height="1000"
-            loading="eager"
-            fetchpriority="high"
-            class="aspect-[4/5] w-full object-cover object-center"
-          />
-        </div>
-
-        <div class="mt-4 flex items-center justify-between rounded-2xl border border-cream-200 bg-white/95 px-5 py-3.5 shadow-sm backdrop-blur-xs sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:max-w-xs">
+          class="glass-card absolute -bottom-4 left-0 flex max-w-[255px] items-center gap-3 rounded-2xl p-3.5 sm:-left-6"
+        >
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-700 text-white">
+            <Lock class="h-4 w-4" aria-hidden="true" />
+          </div>
           <div>
-            <p class="font-display text-sm font-semibold text-ink-900">
-              {siteConfig.professional.name}
-            </p>
-            <p class="text-xs text-ink-500">
-              {siteConfig.professional.approach}
+            <p class="text-xs font-semibold text-ink-900">Sessões 100% Confidenciais</p>
+            <p class="mt-0.5 text-[11px] leading-snug text-ink-500">
+              {siteConfig.professional.platformNote}
             </p>
           </div>
-          <span class="ml-3 shrink-0 rounded-full bg-sage-100 px-2.5 py-1 text-[11px] font-semibold text-sage-700">
-            {siteConfig.professional.crp}
+        </div>
+
+        <!-- Card Flutuante 3: Base Direita (Formação) -->
+        <div
+          class="glass-card absolute right-2 -bottom-6 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:flex"
+        >
+          <Award class="h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
+          <span class="text-xs font-medium text-ink-900">
+            {siteConfig.professional.academicHighlight}
           </span>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Modal Interativo: Como Funciona na Prática (3 Passos) -->
+<div
+  id="how-it-works-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-how-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 p-4 backdrop-blur-xs"
+>
+  <div class="relative w-full max-w-lg rounded-3xl border border-cream-200 bg-cream-50 p-6 shadow-2xl sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <span class="text-xs font-semibold tracking-wider text-sage-700 uppercase">
+          Guia Rápido • 1 Minuto
+        </span>
+        <h2 id="modal-how-title" class="mt-1 font-display text-2xl font-semibold text-ink-900">
+          {modalData.title}
+        </h2>
+        <p class="mt-1 text-sm text-ink-700">{modalData.subtitle}</p>
+      </div>
+      <button
+        type="button"
+        id="close-how-it-works-modal"
+        aria-label="Fechar janela"
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-100 text-ink-700 transition-colors hover:bg-cream-200 hover:text-ink-900"
+      >
+        <X class="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+
+    <!-- Barra de Progresso dos Passos -->
+    <div class="mt-6 flex gap-2" role="tablist" aria-label="Etapas do atendimento">
+      {modalData.steps.map((s, idx) => (
+        <button
+          type="button"
+          data-modal-step-tab={idx}
+          class:list={[
+            'h-2 flex-1 rounded-full transition-colors duration-200',
+            idx === 0 ? 'bg-sage-700' : 'bg-cream-200',
+          ]}
+          aria-label={`Etapa ${s.step}: ${s.title}`}
+        />
+      ))}
+    </div>
+
+    <!-- Conteúdo dos Passos -->
+    <div class="mt-6 min-h-[175px]">
+      {modalData.steps.map((s, idx) => (
+        <div
+          data-modal-step-panel={idx}
+          class:list={[idx === 0 ? 'block' : 'hidden', 'rounded-2xl border border-cream-200 bg-white p-5']}
+        >
+          <span class="inline-block rounded-full bg-sage-100 px-3 py-1 text-xs font-semibold text-sage-700">
+            Passo {s.step} de 0{modalData.steps.length}
+          </span>
+          <h3 class="mt-3 font-display text-lg font-semibold text-ink-900">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">{s.description}</p>
+          <p class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-sage-700">
+            <CheckCircle2 class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{s.detail}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Controles do Modal -->
+    <div class="mt-6 flex items-center justify-between gap-3">
+      <button
+        type="button"
+        id="modal-prev-step"
+        disabled
+        class="inline-flex items-center gap-1.5 rounded-full border border-cream-200 bg-white px-4 py-2 text-xs font-semibold text-ink-700 transition-colors hover:bg-cream-100 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Anterior</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="modal-next-step"
+          class="inline-flex items-center gap-1.5 rounded-full bg-sage-700 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-sage-900"
+        >
+          <span>Próximo passo</span>
+          <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+
+        <a
+          id="modal-whatsapp-cta"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-whatsapp-cta
+          data-cta-location="hero-modal"
+          class="hidden items-center gap-1.5 rounded-full bg-sage-700 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-sage-900"
+        >
+          <MessageCircle class="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Agendar pelo WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const openModalBtn = document.getElementById('open-how-it-works-modal');
+  const closeModalBtn = document.getElementById('close-how-it-works-modal');
+  const modal = document.getElementById('how-it-works-modal');
+  const prevBtn = document.getElementById('modal-prev-step') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('modal-next-step');
+  const whatsappBtn = document.getElementById('modal-whatsapp-cta');
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-modal-step-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-modal-step-panel]');
+
+  let currentStep = 0;
+  const totalSteps = panels.length;
+
+  function renderStep(index: number) {
+    currentStep = index;
+    panels.forEach((panel, i) => {
+      panel.classList.toggle('hidden', i !== currentStep);
+    });
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle('bg-sage-700', i <= currentStep);
+      tab.classList.toggle('bg-cream-200', i > currentStep);
+    });
+
+    if (prevBtn) prevBtn.disabled = currentStep === 0;
+
+    const isLast = currentStep === totalSteps - 1;
+    nextBtn?.classList.toggle('hidden', isLast);
+    whatsappBtn?.classList.toggle('hidden', !isLast);
+    whatsappBtn?.classList.toggle('inline-flex', isLast);
+  }
+
+  function openModal() {
+    if (!modal) return;
+    renderStep(0);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  openModalBtn?.addEventListener('click', openModal);
+  closeModalBtn?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    if (currentStep > 0) renderStep(currentStep - 1);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (currentStep < totalSteps - 1) renderStep(currentStep + 1);
+  });
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => renderStep(idx));
+  });
+</script>
